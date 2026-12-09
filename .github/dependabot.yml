@@ -1,17 +1,23 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/md-to-html"        # path to the manifest
-    schedule: { interval: "weekly" }
-    open-pull-requests-limit: 5
+    directory: "/md-to-html"
+    schedule:                    # `schedule` is a required parameter
+      interval: "monthly"        # `interval` has no effect when `open-pull-requests-limit` is 0
+    open-pull-requests-limit: 0  # Limit to 0 routine updates, security updates only
     groups:
-      all-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+      all-security:
+        applies-to: security-updates
+        patterns:
+          - '*'  # Group all dependencies into a single PR
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule: { interval: "weekly" }
+    schedule:                    # `schedule` is a required parameter
+      interval: "monthly"        # `interval` has no effect when `open-pull-requests-limit` is 0
+    open-pull-requests-limit: 0  # Limit to 0 routine updates, security updates only
+    groups:
+      all-security:
+        applies-to: security-updates
+        patterns:
+          - '*'  # Group all dependencies into a single PR
